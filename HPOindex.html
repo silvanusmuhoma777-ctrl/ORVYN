@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ORVYN is an interactive computer science laboratory for number systems, digital logic, networking and computer hardware.">
+<meta name="theme-color" content="#080B12">
+<meta name="keywords" content="ORVYN, computer science, interactive learning, JavaScript, digital logic, networking, hardware, operating systems">
+<meta property="og:title" content="ORVYN — Think. Explore. Engineer.">
+<meta property="og:description" content="An offline-friendly interactive computer science laboratory for learning by doing.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="HPO%20assets/orvyn-mark.svg">
+<title>ORVYN | Think. Explore. Engineer.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<header class="navbar">
+<a href="#home" class="logo" aria-label="ORVYN home">ORVYN<span>.</span></a>
+<nav class="nav-links" id="navLinks" aria-label="Main navigation">
+<a href="#home">Home</a>
+<a href="#lab">The Lab</a>
+<a href="#network-tool">Network Intelligence</a>
+<a href="#hardware-tool">Hardware</a>
+<a href="#intelligence">Intelligence</a>
+<a href="#portfolio">Showcase</a>
+<a href="#about">About</a>
+</nav>
+<button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn interface sounds on">SOUND OFF</button>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+☰
+</button>
+</header>
+<main id="main-content" tabindex="-1">
+<section class="hero" id="home">
+<div class="hero-content">
+<p class="eyebrow">
+DIGITAL ORATORY / BUILD 001
+</p>
+<h1>
+THINK BEYOND.<br>
+<span>BUILD DIFFERENT.</span>
+</h1>
+<p class="intro">
+Explore technology. Experiment with logic.
+Turn complex ideas into practical solutions.
+</p>
+<div class="hero-buttons">
+<a href="#number-tool" class="primary-btn">
+Explore the Lab ↗
+</a>
+<a href="#about" class="secondary-btn">
+Discover ORVYN
+</a>
+</div>
+</div>
+<div class="hero-visual hero-art">
+<img src="HPO assets/hero-circuit.svg" alt="Abstract ORVYN processor core surrounded by connected digital circuits">
+<p class="visual-label">SYSTEM ONLINE <span>•</span> BUILD 001</p>
+</div>
+</section>
+<section class="lab" id="lab">
+<div class="section-heading">
+<p class="eyebrow">01 / EXPLORE</p>
+<h2>Enter the laboratory<span>.</span></h2>
+<p>Where curiosity meets computation. Choose a station and start experimenting.</p>
+</div>
+<div class="lab-grid">
+<a class="lab-card" href="#number-tool"><span class="lab-card-index">TOOL 001</span><span class="lab-card-icon"><img src="HPO assets/number-systems.svg" alt="" aria-hidden="true"></span><h3>Number Intelligence</h3><p>Translate values across binary, decimal, octal and hexadecimal.</p><span class="lab-card-link">OPEN TOOL ↗</span></a>
+<a class="lab-card" href="#logic-tool"><span class="lab-card-index">TOOL 002</span><span class="lab-card-icon"><img src="HPO assets/logic-gates.svg" alt="" aria-hidden="true"></span><h3>Logic Playground</h3><p>Test digital logic gates and explore their truth tables.</p><span class="lab-card-link">OPEN TOOL ↗</span></a>
+<a class="lab-card" href="#network-tool"><span class="lab-card-index">TOOL 003</span><span class="lab-card-icon"><img src="HPO assets/network-grid.svg" alt="" aria-hidden="true"></span><h3>Network Intelligence</h3><p>Analyse IPv4 addresses and understand subnet boundaries.</p><span class="lab-card-link">OPEN TOOL ↗</span></a>
+<a class="lab-card" href="#hardware-tool"><span class="lab-card-index">TOOL 004</span><span class="lab-card-icon"><img src="HPO assets/motherboard.svg" alt="" aria-hidden="true"></span><h3>Hardware Explorer</h3><p>Explore the components and communication paths inside a computer.</p><span class="lab-card-link">OPEN TOOL ↗</span></a>
+</div>
+</section>
+
+<section class="number-tool" id="number-tool">
+    <div class="section-heading">
+        <span class="eyebrow">ORVYN / TOOL 001</span>
+        <h2>Number Intelligence<span>.</span></h2>
+        <p>Convert between number systems and understand how the answer is calculated.</p>
+        <img class="tool-art" src="HPO assets/number-systems.svg" alt="Diagram showing values represented across number systems" loading="lazy">
+    </div>
+
+    <div class="converter">
+        <div class="converter-fields">
+            <div class="field">
+                <label for="numberInput">Enter your number</label>
+                <input
+                    type="text"
+                    id="numberInput"
+                    value="101101"
+                    placeholder="e.g. 101101"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="field">
+                <label for="fromBase">From</label>
+                <select id="fromBase">
+                    <option value="2" selected>Binary (Base 2)</option>
+                    <option value="10">Decimal (Base 10)</option>
+                    <option value="8">Octal (Base 8)</option>
+                    <option value="16">Hexadecimal (Base 16)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="toBase">To</label>
+                <select id="toBase">
+                    <option value="2">Binary (Base 2)</option>
+                    <option value="10" selected>Decimal (Base 10)</option>
+                    <option value="8">Octal (Base 8)</option>
+                    <option value="16">Hexadecimal (Base 16)</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="convert-btn" id="convertBtn" type="button">
+            Convert number →
+        </button>
+
+        <div class="result-area" aria-live="polite">
+            <span class="result-label">CONVERSION RESULT</span>
+            <h3 id="result">45</h3>
+            <p id="resultDescription">101101 in binary = 45 in decimal.</p>
+        </div>
+
+        <div class="steps-area">
+            <h3>How it works</h3>
+            <div id="steps">
+                <p>Binary 101101 = 32 + 8 + 4 + 1 = 45.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ORVYN LOGIC PLAYGROUND -->
+
+<section class="logic-tool" id="logic-tool">
+    <div class="section-heading">
+        <span class="eyebrow">ORVYN / TOOL 002</span>
+        <h2>Logic Playground<span>.</span></h2>
+        <p>Experiment with digital logic gates and discover how computers make decisions.</p>
+        <img class="tool-art" src="HPO assets/logic-gates.svg" alt="Illustration of a digital AND logic gate" loading="lazy">
+    </div>
+
+    <div class="logic-container">
+
+        <div class="logic-controls">
+            <div class="field">
+                <label for="inputA">Input A</label>
+                <select id="inputA">
+                    <option value="0">0 — OFF</option>
+                    <option value="1" selected>1 — ON</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="gateType">Logic gate</label>
+                <select id="gateType">
+                    <option value="AND">AND</option>
+                    <option value="OR">OR</option>
+                    <option value="NOT">NOT</option>
+                    <option value="NAND">NAND</option>
+                    <option value="NOR">NOR</option>
+                    <option value="XOR">XOR</option>
+                    <option value="XNOR">XNOR</option>
+                </select>
+            </div>
+
+            <div class="field" id="inputBField">
+                <label for="inputB">Input B</label>
+                <select id="inputB">
+                    <option value="0" selected>0 — OFF</option>
+                    <option value="1">1 — ON</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="logic-output">
+            <span class="result-label">GATE OUTPUT</span>
+            <div class="output-display" id="logicOutput">0</div>
+            <p id="logicExplanation">The AND gate produces 1 only when both inputs are 1.</p>
+        </div>
+
+        <div class="truth-table-area">
+            <h3>Truth Table</h3>
+            <p>Explore every possible input combination.</p>
+
+            <table class="truth-table">
+                <thead>
+                    <tr>
+                        <th>Input A</th>
+                        <th>Input B</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody id="truthTableBody">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ORVYN NETWORK INTELLIGENCE -->
+
+<section class="network-tool" id="network-tool">
+
+    <div class="section-heading">
+        <span class="eyebrow">ORVYN / TOOL 003</span>
+        <h2>Network Intelligence<span>.</span></h2>
+        <p>Analyse IPv4 addresses, calculate subnets and understand network boundaries.</p>
+        <img class="tool-art" src="HPO assets/network-grid.svg" alt="Diagram of a router connected to four network nodes" loading="lazy">
+    </div>
+
+    <div class="network-container">
+
+        <div class="network-inputs">
+
+            <div class="field">
+                <label for="ipAddress">IPv4 Address</label>
+                <input
+                    type="text"
+                    id="ipAddress"
+                    value="192.168.1.10"
+                    placeholder="e.g. 192.168.1.10"
+                >
+            </div>
+
+            <div class="field">
+                <label for="cidrPrefix">CIDR Prefix</label>
+                <input
+                    type="number"
+                    id="cidrPrefix"
+                    value="24"
+                    min="0"
+                    max="32"
+                    placeholder="0–32"
+                >
+            </div>
+
+        </div>
+
+        <button id="calculateNetworkBtn" class="convert-btn" type="button">
+            Analyse Network →
+        </button>
+
+        <p id="networkError" class="network-error" role="alert"></p>
+
+        <div id="networkResults" class="network-results" hidden>
+
+            <div class="network-summary">
+                <span class="result-label">NETWORK IDENTIFIER</span>
+                <h3 id="cidrDisplay">192.168.1.0/24</h3>
+                <p id="networkDescription">Network analysis completed.</p>
+            </div>
+
+            <div class="network-result-grid">
+
+                <div class="network-result-card">
+                    <span>Network Address</span>
+                    <strong id="networkAddress">—</strong>
+                </div>
+
+                <div class="network-result-card">
+                    <span>Broadcast Address</span>
+                    <strong id="broadcastAddress">—</strong>
+                </div>
+
+                <div class="network-result-card">
+                    <span>Subnet Mask</span>
+                    <strong id="subnetMask">—</strong>
+                </div>
+
+                <div class="network-result-card">
+                    <span>Wildcard Mask</span>
+                    <strong id="wildcardMask">—</strong>
+                </div>
+
+                <div class="network-result-card">
+                    <span>First Usable Host</span>
+                    <strong id="firstHost">—</strong>
+                </div>
+
+                <div class="network-result-card">
+                    <span>Last Usable Host</span>
+                    <strong id="lastHost">—</strong>
+                </div>
+
+                <div class="network-result-card">
+                    <span>Total Addresses</span>
+                    <strong id="totalAddresses">—</strong>
+                </div>
+
+                <div class="network-result-card">
+                    <span>Usable Hosts</span>
+                    <strong id="usableHosts">—</strong>
+                </div>
+
+            </div>
+
+            <div class="network-explanation">
+                <h3>Network Analysis</h3>
+                <div id="networkExplanation"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+        <div class="packet-simulator" id="packetSimulator">
+            <div class="simulator-heading"><div><span class="eyebrow">INTERACTIVE MODEL / 002</span><h3>Follow a data packet</h3><p>Step through a simplified journey from one computer to another.</p></div><span class="sim-status" id="packetStatus">READY</span></div>
+            <div class="packet-route" id="packetRoute">
+                <div class="packet-node is-active" data-packet-node="0"><span class="packet-device">PC</span><strong>Source</strong><small>Creates data</small></div>
+                <div class="packet-link"><span class="packet-track"></span><i class="packet-dot"></i></div>
+                <div class="packet-node" data-packet-node="1"><span class="packet-device">SW</span><strong>Switch</strong><small>Forwards frame</small></div>
+                <div class="packet-link"><span class="packet-track"></span><i class="packet-dot"></i></div>
+                <div class="packet-node" data-packet-node="2"><span class="packet-device">RT</span><strong>Router</strong><small>Chooses route</small></div>
+                <div class="packet-link"><span class="packet-track"></span><i class="packet-dot"></i></div>
+                <div class="packet-node" data-packet-node="3"><span class="packet-device">PC</span><strong>Destination</strong><small>Receives data</small></div>
+            </div>
+            <div class="packet-explanation" aria-live="polite"><span class="eyebrow" id="packetStepLabel">STEP 0 / SOURCE</span><p id="packetStepExplanation">A sending computer prepares data and places it into a network packet for delivery.</p></div>
+            <div class="simulator-actions"><button class="convert-btn" id="packetNextStep" type="button">Move packet →</button><button class="sim-reset" id="packetReset" type="button">Restart journey</button></div>
+            <p class="sim-note">A learning illustration: real network paths may contain additional devices and may differ depending on the network.</p>
+        </div>
+
+</section>
+
+
+<!-- ORVYN HARDWARE EXPLORER -->
+
+<section class="hardware-tool" id="hardware-tool">
+
+    <div class="section-heading">
+        <span class="eyebrow">ORVYN / TOOL 004</span>
+        <h2>Hardware Explorer<span>.</span></h2>
+        <p>Explore the components that make a computer work.</p>
+        <img class="tool-art" src="HPO assets/motherboard.svg" alt="Illustration of a computer motherboard and processor" loading="lazy">
+    </div>
+
+    <div class="hardware-container">
+
+        <div class="hardware-intro">
+            <h3>Inside the Computer</h3>
+            <p>Select a component below to discover its purpose and function.</p>
+        </div>
+
+        <div class="hardware-layout">
+
+            <div class="hardware-components">
+
+                <button class="hardware-item active" data-component="cpu">
+                    <span>01</span> CPU
+                </button>
+
+                <button class="hardware-item" data-component="ram">
+                    <span>02</span> RAM
+                </button>
+
+                <button class="hardware-item" data-component="rom">
+                    <span>03</span> ROM
+                </button>
+
+                <button class="hardware-item" data-component="motherboard">
+                    <span>04</span> Motherboard
+                </button>
+
+                <button class="hardware-item" data-component="storage">
+                    <span>05</span> Storage
+                </button>
+
+                <button class="hardware-item" data-component="psu">
+                    <span>06</span> Power Supply
+                </button>
+
+                <button class="hardware-item" data-component="gpu">
+                    <span>07</span> Graphics Card
+                </button>
+
+                <button class="hardware-item" data-component="buses">
+                    <span>08</span> System Buses
+                </button>
+
+                <button class="hardware-item" data-component="input">
+                    <span>09</span> Input Devices
+                </button>
+
+                <button class="hardware-item" data-component="output">
+                    <span>10</span> Output Devices
+                </button>
+
+            </div>
+
+            <div class="hardware-display">
+
+                <span class="eyebrow" id="hardwareNumber">
+                    COMPONENT 01
+                </span>
+
+                <h3 id="hardwareName">Central Processing Unit</h3>
+
+                <p id="hardwareDescription">
+                    The CPU is the main processing unit of a computer.
+                    It executes instructions and processes data.
+                </p>
+
+                <div class="hardware-detail">
+                    <h4>Main Function</h4>
+                    <p id="hardwareFunction">
+                        Executes instructions, performs calculations
+                        and controls computer operations.
+                    </p>
+                </div>
+
+                <div class="hardware-detail">
+                    <h4>Important Facts</h4>
+                    <p id="hardwareFacts">
+                        The CPU contains the Control Unit, Arithmetic
+                        Logic Unit and registers.
+                    </p>
+                </div>
+
+                <div class="hardware-detail">
+                    <h4>Practical Example</h4>
+                    <p id="hardwareExample">
+                        When you open an application, the CPU executes
+                        the instructions required to run it.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="cpu-simulator" id="cpuSimulator">
+            <div class="simulator-heading"><div><span class="eyebrow">INTERACTIVE MODEL / 001</span><h3>Inside the CPU cycle</h3><p>Advance one stage at a time to see how a simple instruction is processed.</p></div><span class="sim-status" id="cpuStageStatus">READY</span></div>
+            <div class="cpu-flow" aria-label="Fetch, decode, execute and store stages">
+                <div class="cpu-stage is-active" data-cpu-stage="0"><span>01</span><strong>FETCH</strong><small>Get instruction</small></div><div class="cpu-flow-arrow">→</div>
+                <div class="cpu-stage" data-cpu-stage="1"><span>02</span><strong>DECODE</strong><small>Understand it</small></div><div class="cpu-flow-arrow">→</div>
+                <div class="cpu-stage" data-cpu-stage="2"><span>03</span><strong>EXECUTE</strong><small>Perform operation</small></div><div class="cpu-flow-arrow">→</div>
+                <div class="cpu-stage" data-cpu-stage="3"><span>04</span><strong>STORE</strong><small>Save result</small></div>
+            </div>
+            <div class="cpu-console">
+                <div class="cpu-registers">
+                    <div><span>PROGRAM COUNTER (PC)</span><strong id="cpuPC">004</strong></div>
+                    <div><span>INSTRUCTION REGISTER (IR)</span><strong id="cpuIR">—</strong></div>
+                    <div><span>ACCUMULATOR (ACC)</span><strong id="cpuACC">—</strong></div>
+                </div>
+                <div class="cpu-explanation" aria-live="polite"><span class="eyebrow" id="cpuStepLabel">WAITING FOR INPUT</span><p id="cpuStepExplanation">Press “Run next stage” to begin the fetch-decode-execute-store cycle.</p></div>
+            </div>
+            <div class="simulator-actions"><button class="convert-btn" id="cpuNextStep" type="button">Run next stage →</button><button class="sim-reset" id="cpuReset" type="button">Reset simulation</button></div>
+            <p class="sim-note">Example instruction: ADD 5, 3. This is a simplified teaching model, not a simulation of a specific processor.</p>
+        </div>
+
+        <div class="bus-learning">
+            <h3>How Data Travels Inside a Computer</h3>
+            <p>Explore the three major system buses.</p>
+
+            <div class="bus-grid">
+
+                <div class="bus-card">
+                    <h4>Data Bus</h4>
+                    <p>Transfers actual data between computer components.</p>
+                </div>
+
+                <div class="bus-card">
+                    <h4>Address Bus</h4>
+                    <p>Carries the address of the memory location being accessed.</p>
+                </div>
+
+                <div class="bus-card">
+                    <h4>Control Bus</h4>
+                    <p>Carries control and timing signals between components.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hardware-quiz">
+
+            <span class="eyebrow">ORVYN KNOWLEDGE CHECK</span>
+            <h3>Test Your Hardware Knowledge</h3>
+
+            <p id="hardwareQuestion">
+                Which component executes instructions in a computer?
+            </p>
+
+            <div class="quiz-options">
+                <button class="quiz-option" data-answer="A">A. RAM</button>
+                <button class="quiz-option" data-answer="B">B. CPU</button>
+                <button class="quiz-option" data-answer="C">C. Monitor</button>
+                <button class="quiz-option" data-answer="D">D. Keyboard</button>
+            </div>
+
+            <p id="hardwareQuizFeedback" role="status"></p>
+
+            <button id="nextHardwareQuestion" class="convert-btn" type="button">
+                Next Question →
+            </button>
+
+            <p id="hardwareQuizScore">Score: 0 / 0</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="intelligence" id="intelligence">
+  <div class="section-heading">
+    <p class="eyebrow">03 / ORVYN INTELLIGENCE</p>
+    <h2>Go beyond the fundamentals<span>.</span></h2>
+    <p>Experiment with operating systems, databases, programming logic and network design — all in one offline learning space.</p>
+  </div>
+
+  <div class="intel-grid">
+    <article class="intel-card">
+      <span class="lab-card-index">LAB 005</span>
+      <div class="intel-icon">◫</div>
+      <h3>Operating Systems Lab</h3>
+      <p>Explore process scheduling, process states and memory allocation.</p>
+      <a href="#os-lab" class="lab-card-link">OPEN LAB ↓</a>
+    </article>
+    <article class="intel-card">
+      <span class="lab-card-index">LAB 006</span>
+      <div class="intel-icon">⌘</div>
+      <h3>Database Playground</h3>
+      <p>Run beginner-friendly SQL queries against a sample student database.</p>
+      <a href="#database-lab" class="lab-card-link">OPEN LAB ↓</a>
+    </article>
+    <article class="intel-card">
+      <span class="lab-card-index">LAB 007</span>
+      <div class="intel-icon">{ }</div>
+      <h3>Programming Logic</h3>
+      <p>Trace conditions, loops and simple algorithms step by step.</p>
+      <a href="#logic-lab" class="lab-card-link">OPEN LAB ↓</a>
+    </article>
+    <article class="intel-card">
+      <span class="lab-card-index">LAB 008</span>
+      <div class="intel-icon">⌁</div>
+      <h3>Topology Builder</h3>
+      <p>Construct a small network and understand how devices are connected.</p>
+      <a href="#topology-lab" class="lab-card-link">OPEN LAB ↓</a>
+    </article>
+  </div>
+
+  <div class="dashboard-panel" id="learning-dashboard">
+    <div class="simulator-heading">
+      <div><span class="eyebrow">YOUR WORKSPACE</span><h3>Learning dashboard<span>.</span></h3></div>
+      <span class="dashboard-status" id="dashboardStatus">PROGRESS SAVES ON THIS DEVICE</span>
+    </div>
+    <div class="dashboard-stats">
+      <div><strong id="completedCount">0</strong><span>ACTIVITIES COMPLETED</span></div>
+      <div><strong id="progressPercent">0%</strong><span>PHASE 5 PROGRESS</span></div>
+      <div><strong id="activeLabs">0 / 4</strong><span>LABS EXPLORED</span></div>
+    </div>
+    <div class="progress-track"><span id="dashboardProgress"></span></div>
+    <div class="dashboard-checks">
+      <label><input type="checkbox" data-progress="os"> Operating Systems Lab explored</label>
+      <label><input type="checkbox" data-progress="database"> Database Playground explored</label>
+      <label><input type="checkbox" data-progress="logic"> Programming Logic explored</label>
+      <label><input type="checkbox" data-progress="topology"> Topology Builder explored</label>
+    </div>
+    <p class="dashboard-note">Progress is stored in this browser on this device. Clearing browser data may reset it.</p>
+  </div>
+
+  <div class="phase5-lab" id="os-lab">
+    <div class="section-heading compact-heading">
+      <span class="eyebrow">LAB 005 / OPERATING SYSTEMS</span>
+      <h2>Process control room<span>.</span></h2>
+      <p>Watch a simplified process move through common operating-system states.</p>
+    </div>
+    <div class="lab-workspace">
+      <div class="control-row">
+        <button class="convert-btn" id="osAddProcess" type="button">Add process +</button>
+        <button class="secondary-btn" id="osNext" type="button">Advance scheduler →</button>
+        <button class="secondary-btn" id="osReset" type="button">Reset</button>
+      </div>
+      <div class="os-state-row">
+        <div class="os-state"><span>NEW / READY</span><strong id="osReady">0</strong></div>
+        <div class="os-state"><span>RUNNING</span><strong id="osRunning">0</strong></div>
+        <div class="os-state"><span>TERMINATED</span><strong id="osDone">0</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table class="orvyn-table"><thead><tr><th>PROCESS</th><th>STATE</th><th>CPU BURSTS LEFT</th></tr></thead><tbody id="osProcessRows"><tr><td colspan="3">No processes yet. Add one to begin.</td></tr></tbody></table>
+      </div>
+      <p class="lab-feedback" id="osFeedback" role="status">A process is a program in execution. Add a process to start the simulation.</p>
+      <div class="memory-demo">
+        <div><span class="eyebrow">MEMORY CONCEPT</span><h4>Simple memory allocation</h4><p>Reserve a block to see how used and free memory change.</p></div>
+        <div class="memory-meter"><span id="memoryUsed"></span></div>
+        <strong id="memoryLabel">0 MB / 512 MB used</strong>
+        <div class="control-row"><button class="secondary-btn" id="memoryAllocate" type="button">Allocate 64 MB</button><button class="secondary-btn" id="memoryFree" type="button">Free 64 MB</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase5-lab" id="database-lab">
+    <div class="section-heading compact-heading">
+      <span class="eyebrow">LAB 006 / DATABASE SYSTEMS</span>
+      <h2>Database playground<span>.</span></h2>
+      <p>Try SELECT, WHERE, ORDER BY and LIMIT on a small sample table. This is a learning simulator, not a live SQL server.</p>
+    </div>
+    <div class="lab-workspace sql-workspace">
+      <div class="sql-toolbar"><span>TABLE: students</span><button class="secondary-btn" id="sqlReset" type="button">Reset query</button></div>
+      <textarea id="sqlInput" rows="4" spellcheck="false" aria-label="SQL query">SELECT * FROM students;</textarea>
+      <div class="control-row"><button class="convert-btn" id="sqlRun" type="button">Run query ▶</button><button class="secondary-btn sql-example" data-query="SELECT name, course FROM students;">Names and courses</button><button class="secondary-btn sql-example" data-query="SELECT * FROM students WHERE course = 'Computer Science';">Filter course</button></div>
+      <p class="lab-feedback" id="sqlFeedback" role="status">Ready. Try a query or choose an example.</p>
+      <div class="table-wrap"><table class="orvyn-table" id="sqlResults"><thead><tr><th>id</th><th>name</th><th>course</th><th>year</th></tr></thead><tbody><tr><td colspan="4">Run a query to display results.</td></tr></tbody></table></div>
+      <p class="dashboard-note">Supported: SELECT columns or *, optional WHERE with =, ORDER BY and LIMIT. Other SQL commands are intentionally not executed.</p>
+    </div>
+  </div>
+
+  <div class="phase5-lab" id="logic-lab">
+    <div class="section-heading compact-heading">
+      <span class="eyebrow">LAB 007 / PROGRAMMING FUNDAMENTALS</span>
+      <h2>Logic execution lab<span>.</span></h2>
+      <p>Change the values and trace how a simple conditional algorithm works.</p>
+    </div>
+    <div class="lab-workspace">
+      <div class="logic-inputs">
+        <label>Score (0–100)<input type="number" id="logicScore" min="0" max="100" value="72"></label>
+        <label>Pass mark<input type="number" id="logicPassMark" min="0" max="100" value="50"></label>
+        <button class="convert-btn" id="logicRun" type="button">Run algorithm ▶</button>
+      </div>
+      <div class="code-sample"><code>IF score >= passMark<br>&nbsp;&nbsp;DISPLAY "PASS"<br>ELSE<br>&nbsp;&nbsp;DISPLAY "NOT YET"<br>END IF</code></div>
+      <div class="logic-trace" id="logicTrace" aria-live="polite">
+        <div class="trace-step active"><span>01</span><p>Set the score and pass mark.</p></div>
+        <div class="trace-step"><span>02</span><p>Compare score with pass mark.</p></div>
+        <div class="trace-step"><span>03</span><p>Display the appropriate result.</p></div>
+      </div>
+      <p class="lab-feedback" id="logicFeedback" role="status">Ready to trace your first condition.</p>
+
+      <div class="orvyn-code-studio" id="orvynCodeStudio">
+        <div class="studio-heading">
+          <div>
+            <span class="eyebrow">PERSONAL CODING SPACE</span>
+            <h3>JavaScript Code Studio<span>.</span></h3>
+            <p>Write your own JavaScript, run it, and inspect the output. Your code stays in this browser session.</p>
+          </div>
+          <span class="studio-language">JS / OFFLINE</span>
+        </div>
+        <label class="studio-editor-label" for="orvynCodeInput">Your code</label>
+        <textarea id="orvynCodeInput" class="orvyn-code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="orvynEditorHelp">const name = "ORVYN learner";
+const marks = 78;
+
+if (marks >= 50) {
+  console.log("Welcome, " + name);
+  console.log("Result: PASS");
+} else {
+  console.log("Result: TRY AGAIN");
+}</textarea>
+        <p class="studio-help" id="orvynEditorHelp">Tip: use console.log(...) to display values. Press Ctrl + Enter to run your code.</p>
+        <div class="studio-actions">
+          <button class="convert-btn" id="orvynRunCode" type="button">▶ Run my code</button>
+          <button class="secondary-btn" id="orvynLoadExample" type="button">Load example</button>
+          <button class="secondary-btn" id="orvynClearCode" type="button">Clear editor</button>
+          <button class="secondary-btn" id="orvynClearOutput" type="button">Clear output</button>
+        </div>
+        <div class="studio-console-wrap">
+          <div class="studio-console-top">
+            <strong>OUTPUT CONSOLE</strong>
+            <span id="orvynRunStatus" role="status">Ready</span>
+          </div>
+          <pre id="orvynCodeOutput" class="studio-console" aria-live="polite">Your program output will appear here.</pre>
+        </div>
+        <p class="studio-safety-note">Safety: code runs in an isolated browser frame with network access blocked. Do not enter passwords or private information in code.</p>
+      </div>
+
+      <div class="loop-demo">
+        <h4>Loop visualiser</h4>
+        <p>Count from 1 up to your chosen limit.</p>
+        <div class="control-row"><input type="number" id="loopLimit" min="1" max="12" value="5" aria-label="Loop limit"><button class="secondary-btn" id="loopRun" type="button">Trace loop</button></div>
+        <p class="loop-output" id="loopOutput">1 → 2 → 3 → 4 → 5</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase5-lab" id="topology-lab">
+    <div class="section-heading compact-heading">
+      <span class="eyebrow">LAB 008 / NETWORK DESIGN</span>
+      <h2>Topology builder<span>.</span></h2>
+      <p>Add network devices and connect them in sequence to build a simple topology.</p>
+    </div>
+    <div class="lab-workspace">
+      <div class="control-row topology-controls">
+        <button class="secondary-btn" data-device="PC" type="button">+ PC</button>
+        <button class="secondary-btn" data-device="Switch" type="button">+ Switch</button>
+        <button class="secondary-btn" data-device="Router" type="button">+ Router</button>
+        <button class="convert-btn" id="topologyConnect" type="button">Connect devices ↔</button>
+        <button class="secondary-btn" id="topologyReset" type="button">Clear</button>
+      </div>
+      <div class="topology-canvas" id="topologyCanvas"><p class="topology-empty">Your network will appear here. Add a device to begin.</p></div>
+      <p class="lab-feedback" id="topologyFeedback" role="status">Tip: a switch connects devices in a LAN; a router connects different networks.</p>
+      <div class="topology-legend"><span>PC / END DEVICE</span><span>SWITCH / LAN</span><span>ROUTER / INTER-NETWORK</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="portfolio-showcase" id="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-copy">
+      <p class="eyebrow">PROJECT SHOWCASE / BUILD 001</p>
+      <h2>One workspace.<br><span>Many ways to think.</span></h2>
+      <p>ORVYN is an offline-friendly interactive computer science learning environment. It brings abstract concepts into a space where learners can experiment, test ideas and write code.</p>
+      <div class="portfolio-tags" aria-label="Technologies and project qualities">
+        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive UI</span><span>Offline-friendly</span>
+      </div>
+      <a class="primary-btn" href="#intelligence">Explore the intelligence labs ↗</a>
+    </div>
+    <div class="portfolio-mark-wrap">
+      <img src="HPO assets/orvyn-mark.svg" alt="ORVYN geometric brand mark" class="portfolio-mark">
+      <div class="portfolio-stats">
+        <div><strong>08</strong><span>LEARNING TOOLS</span></div>
+        <div><strong>05</strong><span>INTELLIGENCE LABS</span></div>
+        <div><strong>01</strong><span>CODING STUDIO</span></div>
+        <div><strong>01</strong><span>LEARNING DASHBOARD</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="portfolio-footnote">Feature counts describe the current project build; they are not independent performance or assessment results.</p>
+</section>
+
+<section class="about" id="about">
+<p class="eyebrow">02 / OUR PURPOSE</p>
+<h2>Technology should be experienced.</h2>
+<p>
+ORVYN is an interactive environment designed to make computer science practical, understandable and engaging.
+</p>
+<div class="about-principles">
+<div><strong>01</strong><span>LEARN BY DOING</span></div>
+<div><strong>02</strong><span>MAKE IDEAS VISIBLE</span></div>
+<div><strong>03</strong><span>BUILD WITH PURPOSE</span></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div><a href="#home" class="logo">ORVYN<span>.</span></a><p>Think. Explore. Engineer.</p></div>
+<div class="footer-links"><a href="#lab">Explore the lab</a><a href="#portfolio">Project showcase</a><a href="#intelligence">Intelligence labs</a><a href="#about">About ORVYN</a><a href="#home">Back to top ↑</a></div>
+<p class="footer-copy">ORVYN © <span id="footerYear">2026</span> — BUILT FOR THE CURIOUS.</p>
+</footer>
+<script src="HPOscript.js"></script>
+</body>
+</html>
